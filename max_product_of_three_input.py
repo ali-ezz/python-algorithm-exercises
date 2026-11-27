@@ -1,7 +1,7 @@
 
 def MaximumProduct(nums):
-    max1 = max2 = max3 = float()
-    min1 = min2 = float()
+    max1 = max2 = max3 = float("-inf")
+    min1 = min2 = float("inf")
     for num in nums:
         if num > max1:
             max3, max2, max1 = max2, max1, num

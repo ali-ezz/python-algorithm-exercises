@@ -1,72 +1,124 @@
-# Python Algorithms Tasks
+# Python algorithm exercises
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Status](https://img.shields.io/badge/status-active-brightgreen.svg)
-![Language](https://img.shields.io/badge/language-Python-blue.svg)
+Python solutions to two classic problems: the maximum product of three numbers in a list, and the median of two sorted arrays.
 
-A concise repository of Python algorithm solutions for educational assignments and practice. The focus is on clear implementations of core algorithmic problems using Python.
+## What it does
 
-## Project overview
+Each file is a standalone script. The maximum-product files and the median files are variants of the same problem, written in different ways.
 
-This repository contains implementations and analysis for algorithm problems such as maximum product of three numbers, median of two sorted arrays, and additional sorting/selection tasks.
+**Maximum product of three numbers**
 
-## Quick start
+- `max_product_of_three_forward.py`: one pass that tracks the three largest and two smallest values. Time O(n), extra space O(1).
+- `max_product_of_three_count_sort.py`: counting sort, then compares the product of the three largest values with the product of the largest value and the two smallest. Time O(n + k), where k = max − min + 1. It sorts the input list in place.
+- `max_product_of_three_input.py`: the same one-pass idea, reading the list size and values from the keyboard.
+- `max_product_of_three_validated_input.py`: the same as above, but asks again when the input is not a number.
 
-1. Install Python 3.8 or later.
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/ali-ezz/python-algo.git
-   cd python-algo
-   ```
-3. Run a script directly:
-   ```bash
-   python3 Median-of-Two-Sorted-Arrays.py
-   ```
+**Median of two sorted arrays**
 
-## Features
+- `median_bubble_sort.py`: joins the two arrays, sorts them with bubble sort, and takes the middle value. Time O(n²) on the combined length.
+- `median_merge_sort.py`: reads both arrays from the keyboard, merge-sorts the combined list, and prints the median. Time O(n log n).
+- `median_merge_no_builtins.py`: merges two sorted arrays with two pointers, using its own length and append helpers instead of `len()` and `append()`.
+- `median_interactive_input.py`: reads two comma-separated lists of integers and prints them. See the limitation below about the median line.
+- `median_pseudocode.txt`: pseudocode for the median approach.
 
-- Python implementations of algorithm problems.
-- Educational code structure with comments and pseudocode references.
-- No external dependencies required.
-- Ready for review and incremental improvement.
+## How to run
 
-## Usage examples
+The scripts use only the Python standard library, so there is nothing to install. Run them with Python 3:
 
-Run a solution directly with Python:
 ```bash
-python3 count-sort-max_all-ali.py
-python3 Max-Product-of-Three\ Ali\ all\ .py
-python3 Median-of-Two-Sorted-Arrays.py
+python3 max_product_of_three_forward.py
+python3 median_bubble_sort.py
 ```
 
-> Note: Some filenames include spaces; use quotes or escape spaces when running from the terminal.
+Scripts that ask for input read one value per line:
 
-## File layout
+```bash
+printf '3\n3\n1\n3\n5\n2\n4\n6\n' | python3 median_merge_sort.py
+```
 
-- `count-sort-max_all-ali.py` — maximum value selection and sort-related logic.
-- `Max-Product-of-Three Ali all .py` — maximal product of any triplet.
-- `Median-of-Two-Sorted-Arrays.py` — median search on two sorted arrays.
-- `median_sabry.py`, `median_sabry_hib 2.py`, `median_merge` — median calculations and merge-based logic.
-- `max_Ahmed abo bakr.py`, `max_formard` — additional maximum-value exercises.
-- `Pseudocode for median_sabry.txt` — algorithm pseudocode and analysis notes.
-- `The doc of the project.pdf` — project documentation.
-- `LICENSE` — project license.
-- `CONTRIBUTING.md` — contribution guidelines.
-- `CODE_OF_CONDUCT.md` — community behavior expectations.
-- `SECURITY.md` — vulnerability reporting guidance.
-- `.github/` — issue and pull request templates, code owners.
+## Example run
 
-## Contributing
+Output from running the scripts in this repository:
 
-See `CONTRIBUTING.md` for instructions on opening issues and pull requests.
+```bash
+python3 max_product_of_three_forward.py
+# 300
+
+python3 median_bubble_sort.py
+# 3.5
+```
+
+## Complexity
+
+| File | Time | Extra space |
+| --- | --- | --- |
+| `max_product_of_three_forward.py` | O(n) | O(1) |
+| `max_product_of_three_count_sort.py` | O(n + k), k = max − min + 1 | O(n + k) |
+| `max_product_of_three_input.py` | O(n) | O(1) |
+| `max_product_of_three_validated_input.py` | O(n) | O(1) |
+| `median_bubble_sort.py` | **O(n²)** (bubble sort on m + n items) | O(m + n) |
+| `median_merge_sort.py` | O(n log n) | O(n log n) |
+| `median_merge_no_builtins.py` | **O(n²)** in this version | O(m + n) |
+| `median_interactive_input.py` | **O(n²)** in this version | O(m + n) |
+
+Two notes on the table:
+
+- In `median_merge_no_builtins.py` and `median_interactive_input.py`, the helper `my_len` walks the whole list and is called in every loop condition. That makes each loop O(n²) overall, even though the merge itself is a single pass.
+- Counting sort is fast only when the value range k is small. A list with values spread over a large range needs a very large count array.
+
+## What was checked
+
+Each script was run once with `python3`:
+
+| Script | Input | Output | Expected |
+| --- | --- | --- | --- |
+| `max_product_of_three_forward.py` | built-in `[1, 10, 2, 6, 5, 3]` | `300` | 10 × 6 × 5 |
+| `max_product_of_three_count_sort.py` | built-in `[1, 2, 3, -10, -15]` | `450` | −10 × −15 × 3 |
+| `max_product_of_three_input.py` | `-5 -4 -3 -2` | `-24.0` | −2 × −3 × −4 |
+| `max_product_of_three_validated_input.py` | `1 10 2 6 5` | `300.0` | 10 × 6 × 5 |
+| `median_bubble_sort.py` | built-in `[1, 2, 3]` and `[4, 5, 6]` | `3.5` | (3 + 4) / 2 |
+| `median_merge_sort.py` | `[1, 3, 5]` and `[2, 4, 6]` | `3.5` | (3 + 4) / 2 |
+| `median_merge_no_builtins.py` | built-in `[1, 2, 3, 7]` and `[1, 4, 5, 6]` | `3.5` | (3 + 4) / 2 |
+| `median_interactive_input.py` | `1,2,3` and `4,5` | `Median: 3.5` | fixed example, see below |
+
+Two small fixes were made while checking:
+
+- `max_product_of_three_input.py`: the max and min starting values were `float()` (0.0), which gave wrong answers when all numbers were negative. They now start at `-inf` and `inf`.
+- `median_merge_sort.py`: the check for the second array's size tested `s1` instead of `s2`.
+
+Not verified: there are no automated tests, and the scripts were not compared against a brute-force solution on random input. Empty lists, duplicate values, and very large inputs were not tested.
+
+## Limitations
+
+- `max_product_of_three_count_sort.py` changes the list it is given (it writes the sorted values back into it).
+- `median_interactive_input.py` prints the median of a fixed example (`[5, 6]` and `[1, 2]`), not of the lists the user typed.
+- The max-product functions expect numbers. With fewer than three numbers they multiply what is there.
+- Only short example inputs were run. Bubble sort and the O(n²) helper loops will be slow on large inputs.
+
+## Project structure
+
+```
+.
+├── max_product_of_three_forward.py
+├── max_product_of_three_count_sort.py
+├── max_product_of_three_input.py
+├── max_product_of_three_validated_input.py
+├── median_bubble_sort.py
+├── median_merge_sort.py
+├── median_merge_no_builtins.py
+├── median_interactive_input.py
+├── median_pseudocode.txt
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+## Team coursework
+
+This is a team university coursework repository. The solutions are variants of the same two problems. The commit history lists Ali Alyan (`ali-ezz`) as the author of the commits. Team members' roles are not recorded here.
+
+No external data sources are used.
 
 ## License
 
-This project is licensed under the MIT License. See `LICENSE` for details.
-
-## Policies
-
-- `CODE_OF_CONDUCT.md` — expected contributor behavior.
-- `SECURITY.md` — how to report security issues.
-- `.github/ISSUE_TEMPLATE/` — bug report and feature request templates.
-- `.github/PULL_REQUEST_TEMPLATE.md` — pull request guidance.
+MIT. See [LICENSE](LICENSE).

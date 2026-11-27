@@ -51,7 +51,7 @@ while True:
 while True:
     try:
         s2 = int(input("Enter size of array2: "))
-        if s1 > 0:
+        if s2 > 0:
             break
         print("Please enter a positive number")
     except ValueError:

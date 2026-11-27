@@ -20,7 +20,6 @@ def MedianofTwoSortedArrays(array1,array2,m,n):
   mid = all_size // 2
   median = array3[mid]
   return median
-#aproch 2 in work 
 
 array1=[1,2,3]
 array2=[4,5,6]
